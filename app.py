@@ -159,7 +159,6 @@ def process_document(file):
 # --------------------------------------------------
 # GEMINI AI FUNCTION
 # --------------------------------------------------
-
 def ask_gemini(prompt):
 
     api_key = st.session_state.api_key.strip()
@@ -170,10 +169,10 @@ def ask_gemini(prompt):
     try:
         client = genai.Client(api_key=api_key)
 
-       response = client.models.generate_content(
-    model="gemini-3.5-flash-lite",
-    contents=prompt
-)
+        response = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=prompt
+        )
 
         if response.text:
             return response.text
