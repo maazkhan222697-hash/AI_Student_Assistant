@@ -12,7 +12,7 @@ import os
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title="AI Study Assistant",
+    page_title="StudyMate AI",
     page_icon="📚",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -217,7 +217,7 @@ def get_selected_source(name):
 
 with st.sidebar:
 
-    st.markdown("# 📚 AI Study Assistant")
+   st.markdown("# 📚 StudyMate AI")
     st.caption("Your personal AI learning companion")
 
     st.divider()
@@ -272,7 +272,7 @@ with st.sidebar:
 # --------------------------------------------------
 
 st.markdown(
-    '<div class="main-title">AI Study Assistant 📚</div>',
+ '<div class="main-title">StudyMate AI 📚</div>',
     unsafe_allow_html=True
 )
 
@@ -842,7 +842,7 @@ st.divider()
 st.markdown(
     """
     <div style="text-align:center; color:gray;">
-        📚 AI Study Assistant |
+        📚 StudyMate AI |
         Powered by Google Gemini and Streamlit
         <br>
         Learn Smarter. Study Better.
