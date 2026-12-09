@@ -420,11 +420,10 @@ with st.expander("▶️ Add YouTube Video", expanded=False):
                             st.warning("No transcript was found.")
 
                 except Exception as error:
-                    st.error(
-                        "Could not retrieve the video transcript. "
-                        "Make sure the video is accessible and has captions."
-                    )
-                    st.caption(str(error))
+    st.error("YouTube transcript extraction failed.")
+
+    st.write("Error type:", type(error).__name__)
+    st.exception(error)
 
 # --------------------------------------------------
 # DASHBOARD
