@@ -215,9 +215,13 @@ def get_selected_source(name):
 # SIDEBAR
 # --------------------------------------------------
 
+# --------------------------------------------------
+# SIDEBAR
+# --------------------------------------------------
+
 with st.sidebar:
 
-   st.markdown("# 📚 StudyMate AI")
+    st.markdown("# 📚 StudyMate AI")
     st.caption("Your personal AI learning companion")
 
     st.divider()
