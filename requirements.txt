@@ -4,4 +4,4 @@ google-genai
 pypdf
 python-docx
 python-pptx
-youtube-transcript-api
+youtube-transcript-api>=1.2.4
