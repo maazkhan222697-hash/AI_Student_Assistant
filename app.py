@@ -6,6 +6,9 @@ from docx import Document
 from pptx import Presentation
 from io import BytesIO
 import os
+import re
+from urllib.parse import urlparse, parse_qs
+from youtube_transcript_api import YouTubeTranscriptApi
 
 # --------------------------------------------------
 # PAGE CONFIGURATION
@@ -154,6 +157,47 @@ def process_document(file):
 
     else:
         return ""
+# --------------------------------------------------
+# YOUTUBE TRANSCRIPT EXTRACTION
+# --------------------------------------------------
+
+def get_youtube_video_id(url):
+
+    parsed = urlparse(url)
+    hostname = (parsed.hostname or "").lower()
+
+    if hostname == "youtu.be":
+        video_id = parsed.path.strip("/")
+
+    elif hostname.endswith("youtube.com"):
+        if parsed.path == "/watch":
+            video_id = parse_qs(parsed.query).get("v", [""])[0]
+        elif parsed.path.startswith(("/embed/", "/shorts/")):
+            video_id = parsed.path.split("/")[2]
+        else:
+            return None
+
+    else:
+        return None
+
+    if re.fullmatch(r"[a-zA-Z0-9_-]{11}", video_id):
+        return video_id
+
+    return None
+
+
+def get_youtube_transcript(video_id):
+
+    transcript = YouTubeTranscriptApi().fetch(
+        video_id,
+        languages=["en", "ur"]
+    )
+
+    text = "\n".join(
+        snippet.text for snippet in transcript
+    )
+
+    return text
 
 
 # --------------------------------------------------
@@ -325,7 +369,62 @@ with st.expander("➕ Upload Your Study Materials", expanded=True):
                 st.error(
                     f"Could not process {file.name}: {error}"
                 )
+# --------------------------------------------------
+# YOUTUBE VIDEO UPLOAD
+# --------------------------------------------------
 
+with st.expander("▶️ Add YouTube Video", expanded=False):
+
+    st.subheader("Learn from YouTube Videos")
+
+    youtube_url = st.text_input(
+        "Paste YouTube Video URL",
+        placeholder="https://www.youtube.com/watch?v=..."
+    )
+
+    if st.button("Add YouTube Video", type="primary"):
+
+        if not youtube_url.strip():
+            st.warning("Please enter a YouTube URL.")
+
+        else:
+
+            video_id = get_youtube_video_id(youtube_url)
+
+            if not video_id:
+                st.error("Please enter a valid YouTube URL.")
+
+            else:
+
+                try:
+                    with st.spinner("Extracting YouTube transcript..."):
+
+                        transcript = get_youtube_transcript(video_id)
+
+                        if transcript.strip():
+
+                            source_name = f"YouTube - {video_id}"
+
+                            st.session_state.documents[source_name] = transcript
+
+                            st.success(
+                                "YouTube video added successfully!"
+                            )
+
+                            st.info(
+                                "You can now generate summaries, "
+                                "MCQs, flashcards and notes."
+                            )
+
+                        else:
+                            st.warning("No transcript was found.")
+
+                except Exception as error:
+                    st.error(
+                        "Could not retrieve the video transcript. "
+                        "Make sure the video is accessible and has captions."
+                    )
+                    st.caption(str(error))
 
 # --------------------------------------------------
 # DASHBOARD
